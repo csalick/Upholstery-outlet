@@ -1,0 +1,306 @@
+
+body {
+  margin: 0;
+  background-color: white;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px;
+  background-color: rgb(255, 245, 245);
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #222;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 14px;
+}
+
+
+
+main {
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.45)
+  ), url('/homepage.png');
+
+  background-size: cover;
+  background-position: center;
+  min-height: 600px;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+main h2 {
+  color: white;
+  font-size: clamp(28px, 5vw, 60px);
+  font-weight: bold;
+  text-align: center;
+}
+
+
+
+.featured {
+  background-color: #dddddd;
+  padding: 100px 6%;
+  text-align: left;
+  color: #222;
+}
+
+.featured-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.featured-heading h2 {
+  font-size: 36px;
+  font-weight: bold;
+  color: #222;
+}
+
+.shop-button {
+  border: 2px solid #222;
+  border-radius: 50%;
+  padding: 18px 55px;
+  text-decoration: none;
+  color: #222;
+  font-size: 12px;
+}
+
+.products {
+  display: flex;
+  gap: 10px;
+}
+
+.product {
+  flex: 1;
+  min-width: 0;
+}
+
+.product img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+}
+
+.product h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+  color: #222;
+}
+
+.product p {
+  font-size: 14px;
+  margin: 5px 0 10px;
+  color: #222;
+}
+
+.product-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.product-actions input {
+  width: 25%;
+  padding: 10px;
+  background-color: transparent;
+  border: 1px solid #222;
+  color: #222;
+  text-align: center;
+}
+
+.product-actions button {
+  flex: 1;
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  font-size: 12px;
+}
+
+
+
+.questions {
+  display: flex;
+  gap: 50px;
+  background-color: #dddddd;
+  padding: 80px 6% 150px;
+  text-align: left;
+  color: #222;
+}
+
+.questions-text {
+  flex: 1;
+}
+
+.questions-text h2 {
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1.1;
+  margin-top: 0;
+  color: #222;
+}
+
+.questions-text p {
+  font-size: 14px;
+  color: #222;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 15px;
+  background-color: transparent;
+  border: 1px solid #222;
+  color: #222;
+}
+
+.name-fields {
+  display: flex;
+  gap: 10px;
+}
+
+.name-fields div {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-form button {
+  background-color: #222;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 18px 25px;
+  font-size: 12px;
+}
+
+
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #dddddd;
+  padding: 80px 12%;
+  text-align: center;
+  color: #222;
+}
+
+footer h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+
+footer p {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+
+
+
+@media (max-width: 768px) {
+  header,
+  nav,
+  .featured-heading,
+  .products,
+  .questions,
+  footer {
+    flex-direction: column;
+  }
+
+  header,
+  footer {
+    gap: 20px;
+  }
+
+  .product img {
+    height: 350px;
+  }
+
+  .questions-text h2 {
+    font-size: 36px;
+  }
+}
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+}
+
+footer {
+  border-top: 1px solid #999;
+}
+.questions {
+  border-top: 1px solid #999;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #777;
+}
+
+.shop-item img {
+  transition: opacity 0.3s ease;
+}
+
+.shop-item:hover img {
+  opacity: 0.85;
+}
