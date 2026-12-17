@@ -1,11 +1,24 @@
 import './App.css'
+import { useState } from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import Shop from './Shop'
 import Product from './Product'
 import About from './About'
 import Contact from './Contact'
+import Cart from './Cart'
+import products from './data/products.json'
 
-function Home() {
+function Home({ addToCart }) {
+  const [quantities, setQuantities] = useState({
+    gluegun: 1,
+    staplegun: 1,
+    kakidenim: 1
+  })
+
+  const featuredProducts = products.filter((product) =>
+    ['gluegun', 'staplegun', 'kakidenim'].includes(product.id)
+  )
+
   return (
     <>
       <main>
@@ -21,44 +34,38 @@ function Home() {
         </div>
 
         <div className="products">
-          <div className="product">
-            <Link to="/shop/gluegun">
-              <img src="/gluegun.png" alt="K Grip Glue Gun" />
-            </Link>
-            <h3>K Grip Glue Gun</h3>
-            <p>$50.00</p>
+          {featuredProducts.map((product) => (
+            <div className="product" key={product.id}>
+              <Link to={`/shop/${product.id}`}>
+                <img src={product.image} alt={product.name} />
+              </Link>
 
-            <div className="product-actions">
-              <input type="number" min="1" defaultValue="1" aria-label="Glue gun quantity" />
-              <button type="button">ADD TO CART</button>
+              <h3>{product.name}</h3>
+              <p>${product.price.toFixed(2)}</p>
+
+              <div className="product-actions">
+                <input
+                  type="number"
+                  min="1"
+                  value={quantities[product.id]}
+                  aria-label={`${product.name} quantity`}
+                  onChange={(event) =>
+                    setQuantities({
+                      ...quantities,
+                      [product.id]: Math.max(1, Math.floor(Number(event.target.value)))
+                    })
+                  }
+                />
+
+                <button
+                  type="button"
+                  onClick={() => addToCart(product, quantities[product.id])}
+                >
+                  ADD TO CART
+                </button>
+              </div>
             </div>
-          </div>
-
-          <div className="product">
-            <Link to="/shop/staplegun">
-              <img src="/staplegun.png" alt="Rainco Staple Gun" />
-            </Link>
-            <h3>Rainco Staple Gun</h3>
-            <p>$175.00</p>
-
-            <div className="product-actions">
-              <input type="number" min="1" defaultValue="1" aria-label="Staple gun quantity" />
-              <button type="button">ADD TO CART</button>
-            </div>
-          </div>
-
-          <div className="product">
-            <Link to="/shop/kakidenim">
-              <img src="/kakidenim.png" alt="Kaki Denim" />
-            </Link>
-            <h3>Kaki denim</h3>
-            <p>$222.00</p>
-
-            <div className="product-actions">
-              <input type="number" min="1" defaultValue="1" aria-label="Denim quantity" />
-              <button type="button">ADD TO CART</button>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -131,17 +138,62 @@ function Footer() {
 }
 
 function App() {
+  const [cart, setCart] = useState([])
+
+  function addToCart(product, quantity) {
+    setCart((currentCart) => {
+      const existingProduct = currentCart.find(
+        (item) => item.id === product.id
+      )
+
+      if (existingProduct) {
+        return currentCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
+        )
+      }
+
+      return [...currentCart, { ...product, quantity }]
+    })
+  }
+
+  function removeFromCart(id) {
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.id !== id)
+    )
+  }
+
+  function updateQuantity(id, quantity) {
+    setCart((currentCart) =>
+      currentCart.map((item) =>
+        item.id === id
+          ? { ...item, quantity: Math.max(1, quantity) }
+          : item
+      )
+    )
+  }
+
   return (
     <div>
       <Header />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home addToCart={addToCart} />} />
         <Route path="/shop" element={<Shop />} />
-        <Route path="/shop/:id" element={<Product />} />
+        <Route path="/shop/:id" element={<Product addToCart={addToCart} />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/cart" element={<section><h2>Shopping Cart</h2><p>Coming soon</p></section>} />
+        <Route
+          path="/cart"
+          element={
+            <Cart
+              cart={cart}
+              removeFromCart={removeFromCart}
+              updateQuantity={updateQuantity}
+            />
+          }
+        />
       </Routes>
 
       <Footer />

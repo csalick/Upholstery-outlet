@@ -1,5 +1,5 @@
-
 import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { products } from './Shop'
 import './Product.css'
 
@@ -13,8 +13,8 @@ const descriptions = {
   muslin: 'A lightweight and durable fabric for furniture lining, cushions and upholstery projects.'
 }
 
-function Product() {
-  const id = window.location.pathname.split('/').filter(Boolean).pop()
+function Product({ addToCart }) {
+  const { id } = useParams()
   const product = products.find((item) => item.id === id)
   const [quantity, setQuantity] = useState(1)
 
@@ -22,7 +22,7 @@ function Product() {
     return (
       <section className="product-page">
         <h2>Product not found</h2>
-        <a href="/shop">Return to Shop</a>
+        <Link to="/shop">Return to Shop</Link>
       </section>
     )
   }
@@ -31,7 +31,7 @@ function Product() {
     <section className="product-page">
 
       <div className="breadcrumb">
-        <a href="/shop">Shop</a> &gt; {product.name}
+        <Link to="/shop">Shop</Link> &gt; {product.name}
       </div>
 
       <div className="product-detail">
@@ -69,7 +69,11 @@ function Product() {
               </button>
             </div>
 
-            <button className="detail-cart" type="button">
+            <button
+              className="detail-cart"
+              type="button"
+              onClick={() => addToCart(product, quantity)}
+            >
               ADD TO CART
             </button>
 
